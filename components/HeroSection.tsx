@@ -48,7 +48,7 @@ const HeroSection = () => {
   }, [currentIndex, images.length, editMode, isPreview]); // Restart timer on manual click
 
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-dark">
+    <section className="relative h-[100dvh] lg:h-screen w-full flex items-center justify-center overflow-hidden bg-dark">
       {/* Slideshow Background */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence mode="wait">
@@ -76,7 +76,7 @@ const HeroSection = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="relative z-20 w-full h-full flex flex-col justify-end lg:justify-center items-center pointer-events-none pb-8 sm:pb-10 lg:pb-0">
+      <div className="relative z-20 w-full h-full flex flex-col justify-end lg:justify-center items-center pointer-events-none pb-24 sm:pb-28 lg:pb-0">
 
         <div className="w-full max-w-[1400px] px-5 md:px-12 flex flex-col lg:flex-row items-center justify-between lg:mt-auto lg:mb-32 gap-6 lg:gap-0">
           {/* Left Arrow (Desktop) */}
