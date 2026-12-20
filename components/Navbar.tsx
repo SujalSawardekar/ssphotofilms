@@ -168,10 +168,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             )}
           >
             {/* Top Utility Bar */}
-            <div className={cn(
-              "hidden md:block transition-all duration-300 border-b pb-4",
-              darkColors ? "border-dark/10" : "border-white/10"
-            )}>
+            <div className="hidden md:block transition-all duration-300 pb-4">
               <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center">
                 {/* Left Section - Email */}
                 <div className="flex-1 flex items-center">
