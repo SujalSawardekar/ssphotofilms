@@ -11,7 +11,7 @@ import { addBooking } from '@/lib/db';
 import { useAuth } from '@/lib/authContext';
 import { useCms } from '@/lib/CmsContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, ArrowRight, ArrowUp, ArrowDown, Trash2, Sparkles } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ArrowUp, ArrowDown, Trash2, Sparkles, ChevronDown } from 'lucide-react';
 import EditableText from '@/components/EditableText';
 import EditableImage from '@/components/EditableImage';
 import WeddingCustomQuoteModal from '@/components/WeddingCustomQuoteModal';
@@ -161,35 +161,35 @@ export default function ServicesPage() {
       <Navbar transparentDarkText={true} />
 
       {/* Header Section */}
-      <section className="bg-[#F5F2ED] pt-[160px] pb-12 px-6 md:px-12 text-center flex flex-col items-center justify-center min-h-[300px]">
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-cinzel font-bold text-[#4A4A4A] tracking-wider mb-6 uppercase">
+      <section className="bg-[#F5F2ED] pt-[112px] md:pt-[160px] pb-8 md:pb-12 px-5 md:px-12 text-center flex flex-col items-center justify-center min-h-[220px] md:min-h-[300px]">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-cinzel font-bold text-[#4A4A4A] tracking-wider mb-3 md:mb-6 uppercase">
           <EditableText cmsKey="services.header.title" defaultVal="SERVICES" />
         </h1>
-        <p className="text-[#646464] text-xs md:text-sm uppercase tracking-[0.2em] font-medium">
+        <p className="text-[#646464] text-[10px] md:text-sm uppercase tracking-[0.2em] font-medium">
           <EditableText cmsKey="services.header.subtitle" defaultVal="WE DON'T JUST OFFER SERVICES WE PRESERVE MEMORIES" />
         </p>
       </section>
 
       {/* Main Content */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-8 pb-16">
+      <section className="max-w-7xl mx-auto px-5 md:px-12 pt-6 md:pt-8 pb-16">
         
-        {/* Tabs */}
-        <div className="flex flex-nowrap overflow-x-auto scrollbar-hide justify-start md:justify-between items-center border-b border-dark/10 mb-16 px-4 gap-8 pb-2">
+        {/* Tabs (Pill Chips on mobile for easy tapping, editorial underline on desktop) */}
+        <div className="flex flex-nowrap overflow-x-auto scrollbar-hide justify-start md:justify-between items-center md:border-b border-dark/10 mb-8 md:mb-16 px-0 md:px-4 gap-2.5 md:gap-8 pb-2">
           {pricingCategories.map((category: any) => (
             <button
               key={category.id}
               onClick={() => handleCategoryChange(category.id)}
-              className={`text-lg md:text-xl font-medium pb-4 px-2 whitespace-nowrap shrink-0 transition-all duration-300 relative ${
+              className={`text-xs sm:text-sm md:text-xl font-bold md:font-medium px-4 md:px-2 py-2.5 md:py-0 md:pb-4 rounded-full md:rounded-none whitespace-nowrap shrink-0 transition-all duration-300 relative cursor-pointer ${
                 activeCategoryId === category.id 
-                  ? 'text-dark' 
-                  : 'text-secondary/60 hover:text-dark'
+                  ? 'bg-[#424340] text-white md:bg-transparent md:text-dark shadow-sm md:shadow-none' 
+                  : 'bg-[#F2EFEB] text-secondary hover:text-dark md:bg-transparent md:text-secondary/60'
               }`}
             >
               {category.label}
               {activeCategoryId === category.id && (
                 <motion.div 
                   layoutId="activeTab"
-                  className="absolute bottom-0 left-0 w-full h-[3px] bg-dark"
+                  className="hidden md:block absolute bottom-0 left-0 w-full h-[3px] bg-dark"
                 />
               )}
             </button>
@@ -343,7 +343,7 @@ export default function ServicesPage() {
                             `₹${calculateTotalPrice(pkg, idx, true).toLocaleString('en-IN')}/-`
                           )}
                         </span>
-                        {/* Discount Price */}
+                        {/* Discount Price + Expand Chevron */}
                         <span className="text-dark font-bold text-base md:text-lg">
                           {editMode && !isPreview ? (
                             <input
@@ -357,6 +357,10 @@ export default function ServicesPage() {
                             `₹${calculateTotalPrice(pkg, idx, false).toLocaleString('en-IN')} /-`
                           )}
                         </span>
+                        <ChevronDown
+                          size={16}
+                          className={`text-dark/50 transition-transform duration-300 shrink-0 ${isExpanded ? 'rotate-180 text-gold' : ''}`}
+                        />
                       </div>
                     </button>
 
@@ -519,6 +523,15 @@ export default function ServicesPage() {
                                   ₹{calculateTotalPrice(pkg, idx, false).toLocaleString('en-IN')}/-
                                 </span>
                             </div>
+
+                            {/* Quick 1-Tap Book Button inside expanded card on mobile */}
+                            <Link
+                              href={`/booking?package=${encodeURIComponent(pkg.title || '')}&event=${encodeURIComponent(activeCategory.label)}${bothSideSelections[idx] ? '&bothSide=true' : ''}${reelSelections[idx] ? '&reel=true' : ''}`}
+                              className="mt-5 lg:hidden glass-btn-dark w-full py-4 rounded-full text-[10px] font-black tracking-[0.3em] uppercase inline-flex items-center justify-center gap-2 transition-all duration-300"
+                            >
+                              <span>Book This Package</span>
+                              <ArrowRight size={14} />
+                            </Link>
                           </div>
                         </motion.div>
                       )}
