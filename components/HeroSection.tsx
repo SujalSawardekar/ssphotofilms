@@ -65,7 +65,7 @@ const HeroSection = () => {
               alt="Hero Background"
               fill
               priority
-              className="object-cover"
+              className={`object-cover ${images[currentIndex]?.includes('hero-bg4') ? 'object-[50%_80%]' : 'object-center'}`}
               sizes="100vw"
             />
           </motion.div>
