@@ -5,15 +5,17 @@ import { useParams, useRouter } from 'next/navigation';
 import { getBookingWithInstallments } from '@/lib/db';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { CheckCircle2, ShieldCheck, CreditCard, ChevronRight, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, ArrowRight, MessageCircle, LayoutDashboard } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+const WHATSAPP_NUMBER = '917741083155'; // +91 77410 83155
 
 export default function CheckoutPage() {
   const params = useParams();
   const router = useRouter();
   const [booking, setBooking] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [paying, setPaying] = useState(false);
+  const [enquirySent, setEnquirySent] = useState(false);
 
   useEffect(() => {
     const fetchBooking = async () => {
@@ -29,111 +31,54 @@ export default function CheckoutPage() {
       }
     };
     fetchBooking();
-
-    // Load Razorpay SDK
-    const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
   }, [params.id]);
 
-  const handlePayment = async () => {
-    if (!booking) return;
-    setPaying(true);
+  const formattedEventDate = booking?.eventDate && !isNaN(new Date(booking.eventDate).getTime())
+    ? new Date(booking.eventDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+    : (booking?.eventDate || 'TBD');
 
-    try {
-      const resp = await fetch('/api/razorpay/order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: booking.amount,
-          bookingId: booking.id
-        }),
-      });
-      
-      const order = await resp.json();
-      
-      if (!order.id) throw new Error(order.error || "Order creation failed");
+  const buildWhatsAppMessage = () => {
+    if (!booking) return '';
 
-      const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_SgdSeSAzNIDzJc',
-        amount: order.amount,
-        currency: order.currency,
-        name: "SS PHOTO & FILMS",
-        description: `${booking.eventType}: ${booking.packageType}`,
-        order_id: order.id,
-        handler: async function (response: any) {
-          try {
-            setPaying(true);
-            const verifyResp = await fetch('/api/razorpay/verify', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...response, bookingId: booking.id }),
-            });
+    const addOns: string[] = [];
+    if (booking.includeBothSide) addOns.push('Both Side Coverage Upgrade');
+    if (booking.includeReel) addOns.push('Cinematic Reel Add-on');
+    if (booking.travelCharges > 0) addOns.push(`Traveling Charges (+₹${Number(booking.travelCharges).toLocaleString('en-IN')})`);
 
-            const result = await verifyResp.json();
+    const lines = [
+      'Hello SS Photo & Films! ✨',
+      'I have submitted a new booking enquiry from the website. Here are my details:',
+      '',
+      `📌 Ref ID: ${booking.id}`,
+      `👤 Name: ${booking.clientName}`,
+      `📞 Phone: ${booking.phone}`,
+      `✉️ Email: ${booking.email}`,
+      `🎉 Event Type: ${booking.eventType}`,
+      `📦 Package: ${booking.packageType}`,
+      `📅 Event Date: ${formattedEventDate}`,
+      `📍 Location: ${booking.location}`,
+      `➕ Add-ons: ${addOns.length > 0 ? addOns.join(', ') : 'None'}`,
+      `💰 Estimated Total: ₹${Number(booking.amount).toLocaleString('en-IN')}`,
+    ];
 
-            if (verifyResp.ok) {
-              router.push('/client');
-            } else {
-              throw new Error(result.details || result.error || result.message || "Payment verification failed");
-            }
-          } catch (err: any) {
-            console.error("Verification Error:", err);
-            alert(`Payment successful, but sync failed: ${err.message}. Our team will contact you.`);
-          } finally {
-            setPaying(false);
-          }
-        },
-        prefill: {
-          name: booking.clientName,
-          email: booking.email,
-          contact: booking.phone,
-          method: 'upi'
-        },
-        modal: {
-          ondismiss: function() {
-            setPaying(false);
-          }
-        },
-        // FINAL ATTEMPT: Aggressive config to force UPI ID input
-        config: {
-          display: {
-            blocks: {
-              upi_id: {
-                name: "Pay using UPI ID",
-                instruments: [
-                  {
-                    method: "upi",
-                    vpa: true 
-                  },
-                ],
-              },
-            },
-            sequence: ["block.upi_id"],
-            preferences: {
-              show_default_blocks: true,
-            },
-          },
-        },
-        theme: { color: "#FF2D55" }
-      };
-
-      const rzp = new (window as any).Razorpay(options);
-      rzp.open();
-      
-    } catch (err: any) {
-      alert(`Payment Error: ${err.message}`);
-    } finally {
-      setPaying(false);
+    if (booking.message) {
+      lines.push(`📝 Notes: ${booking.message}`);
     }
+
+    lines.push('', 'Please confirm availability and share the next steps. Thank you!');
+    return lines.join('\n');
   };
+
+  const handleSendWhatsApp = () => {
+    if (!booking) return;
+    const message = buildWhatsAppMessage();
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setEnquirySent(true);
+  };
+
+  /* Razorpay payment flow kept disabled for now — uncomment when ready to accept direct online payments.
+     Previous implementation used /api/razorpay/order and /api/razorpay/verify. */
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-white font-cinzel">
@@ -168,10 +113,10 @@ export default function CheckoutPage() {
         {/* Title Section */}
         <div className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-cinzel font-bold text-[#4A4D4A] tracking-wider mb-2 uppercase text-center">
-            Checkout Summary<span className="text-gold">.</span>
+            Enquiry Summary<span className="text-gold">.</span>
           </h1>
           <p className="text-[#646464] text-[10px] md:text-xs font-black uppercase tracking-[0.4em] opacity-80">
-            Confirm your details and <span className="text-dark">SECURE YOUR SESSION INSTANTLY</span>
+            Confirm your details and <span className="text-dark">SEND YOUR ENQUIRY ON WHATSAPP</span>
           </p>
         </div>
 
@@ -267,7 +212,7 @@ export default function CheckoutPage() {
                       <div className="flex flex-col space-y-1 pt-2">
                         <div className="flex items-center text-[10px] font-black text-dark uppercase tracking-widest">
                           <CheckCircle2 size={12} className="mr-2 text-emerald-500" />
-                          {new Date(booking.eventDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                          {formattedEventDate}
                         </div>
                         <p className="text-[9px] font-medium text-secondary/60 leading-relaxed uppercase tracking-wide truncate">{booking.location}</p>
                       </div>
@@ -275,31 +220,42 @@ export default function CheckoutPage() {
                   </div>
                </div>
 
-                {/* Pay Now Button (Premium Shimmer) */}
-                <div className="mt-8">
-                  <button 
-                    onClick={handlePayment}
-                    disabled={paying}
-                    className="w-full bg-[#FF2D55] text-white py-5 rounded-xl text-[11px] font-black tracking-[0.4em] uppercase hover:bg-dark transition-all duration-500 relative overflow-hidden group shadow-xl shadow-red-500/10 disabled:opacity-50"
+                {/* Send Enquiry on WhatsApp Button */}
+                <div className="mt-8 space-y-3">
+                  <button
+                    onClick={handleSendWhatsApp}
+                    className="w-full bg-[#25D366] hover:bg-[#1EB958] text-white py-5 px-4 rounded-full text-[11px] font-black tracking-[0.22em] uppercase transition-all duration-500 relative overflow-hidden group shadow-[0_12px_30px_rgba(37,211,102,0.28)] cursor-pointer border border-white/30 backdrop-blur-md"
                   >
-                    <span className="relative z-10 flex items-center justify-center gap-3">
-                      {paying ? (
-                        <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                      ) : (
-                        <>
-                          <span>Pay Now</span>
-                          <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
-                        </>
-                      )}
+                    <span className="relative z-10 flex items-center justify-center gap-2.5">
+                      <MessageCircle size={17} />
+                      <span>Send Enquiry on WhatsApp</span>
+                      <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform" />
                     </span>
                     {/* Shimmer Effect */}
-                    <div className="absolute top-0 -left-full w-full h-full bg-white/10 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
+                    <div className="absolute top-0 -left-full w-full h-full bg-white/15 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
                   </button>
 
-                  <div className="mt-4 flex flex-col items-center gap-2">
+                  {enquirySent && (
+                    <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
+                      <p className="text-[11px] font-bold text-emerald-800">
+                        WhatsApp chat opened! Please tap Send to share your details with our team.
+                      </p>
+                      <button
+                        onClick={() => router.push('/client')}
+                        className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-700 hover:text-dark transition-colors cursor-pointer"
+                      >
+                        <LayoutDashboard size={12} />
+                        <span>View My Dashboard</span>
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="mt-2 flex flex-col items-center gap-1.5">
                     <div className="flex items-center justify-center gap-2">
                       <ShieldCheck size={12} className="text-emerald-500" />
-                      <span className="text-[8px] font-black text-secondary/40 uppercase tracking-widest">Safe & Secure Payment</span>
+                      <span className="text-[8px] font-black text-secondary/60 uppercase tracking-widest">
+                        No Payment Required Now &bull; Direct Enquiry to +91 77410 83155
+                      </span>
                     </div>
                   </div>
                 </div>

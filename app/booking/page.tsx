@@ -191,7 +191,7 @@ function BookingFormContent() {
         includeBothSide: isBothSide,
         includeReel: isReel,
         message: `City: ${formData.city}${isBothSide ? ' | Both Side Included' : ''}${isReel ? ' | Reel Add-on Included' : ''}`,
-        paymentMethod: "Razorpay"
+        paymentMethod: "WhatsApp Enquiry"
       };
 
       const savedBooking = await addBooking(newBooking);
@@ -510,8 +510,8 @@ function BookingFormContent() {
                             <span>• Why SS?</span>
                             <span className="text-gold tracking-normal lowercase ml-1 group-hover:scale-110 transition-transform">😊</span>
                          </button>
-                         <p>• After payment, your booking will be under review (updated within 24 hrs).</p>
-                         <p>• If the booking is rejected by our team, your money will be refunded to your source account.</p>
+                         <p>• After sending your enquiry on WhatsApp, our team will confirm availability within 24 hrs.</p>
+                         <p>• No upfront online payment is required at this step.</p>
                       </div>
 
                       <button 
@@ -519,7 +519,7 @@ function BookingFormContent() {
                         disabled={loading}
                         className="w-full max-w-sm py-6 glass-btn-dark text-[12px] font-black tracking-[0.4em] uppercase rounded-full transition-all duration-500 relative overflow-hidden group hover:-translate-y-0.5 disabled:opacity-50 cursor-pointer"
                       >
-                         <span className="relative z-10 flex items-center justify-center">{loading ? "PROCESSING..." : "PROCEED TO PAY"}</span>
+                         <span className="relative z-10 flex items-center justify-center">{loading ? "PROCESSING..." : "CONTINUE TO ENQUIRY"}</span>
                           {/* Shimmer Effect */}
                           <div className="absolute top-0 -left-full w-full h-full bg-white/15 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
                       </button>
