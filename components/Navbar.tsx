@@ -60,11 +60,14 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
   const darkColors = (!isScrolled && (isLightPage || transparentDarkText));
 
   return (
-    <header className={cn(
-      "fixed left-0 w-full z-[100] transition-all duration-500 ease-in-out font-manrope",
-      showEditorOffset ? "top-16" : "top-0",
-      isScrolled ? "py-3 px-4 md:px-8" : "py-0 px-0 bg-transparent"
-    )}>
+    <header
+      className={cn(
+        "fixed left-0 w-full z-[120] isolate transition-all duration-500 ease-in-out font-manrope",
+        showEditorOffset ? "top-16" : "top-0",
+        isScrolled ? "py-3 px-4 md:px-8" : "py-0 px-0 bg-transparent"
+      )}
+      style={{ transform: 'translate3d(0,0,0)' }}
+    >
       
       <AnimatePresence mode="wait">
         {/* =========================================================================
@@ -78,7 +81,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -18, scale: 0.96 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-[1080px] mx-auto px-5 py-2.5 rounded-full glass-pill-dark flex items-center justify-between"
+            className="relative z-10 max-w-[1080px] mx-auto px-5 py-2.5 rounded-full glass-pill-dark flex items-center justify-between"
           >
             {/* Left: Shorter Compact Logo */}
             <Link href="/" className="flex items-center space-x-2 group">
@@ -103,7 +106,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                     href={link.href}
                     className={cn(
                       "text-[11px] lg:text-xs uppercase tracking-[0.22em] font-bold transition-all relative py-1",
-                      isActive ? "text-gold" : "text-white/75 hover:text-white"
+                      isActive ? "text-gold" : "text-white/90 hover:text-white"
                     )}
                   >
                     {link.name}
@@ -124,11 +127,11 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                 <div className="flex items-center space-x-2">
                   <Link 
                     href={dashboardLink} 
-                    className="px-4 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-gold/25 backdrop-blur-md text-gold border border-gold/50 hover:bg-gold/85 hover:text-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] rounded-full transition-all"
+                    className="px-4 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-gold/25 backdrop-blur-md text-gold-light border border-gold/55 hover:bg-gold hover:text-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] rounded-full transition-all"
                   >
                     {user.name.split(' ')[0]}
                   </Link>
-                  <button onClick={logout} className="text-white/75 hover:text-red-400 p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 hover:border-red-400/40 transition-all cursor-pointer">
+                  <button onClick={logout} aria-label="Logout" className="text-white/85 hover:text-red-400 p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:border-red-400/50 transition-all cursor-pointer">
                     <LogOut size={13}/>
                   </button>
                 </div>
@@ -164,7 +167,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
               "w-full pt-4 transition-all duration-500",
-              darkColors ? "glass-nav-light" : "glass-nav-dark [text-shadow:0_1px_8px_rgba(0,0,0,0.28)]"
+              darkColors ? "glass-nav-light" : "glass-nav-dark [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]"
             )}
           >
             {/* Top Utility Bar */}
