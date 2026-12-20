@@ -48,9 +48,9 @@ const DEFAULT_OCCASIONS = [
   { 
     title: 'Engagement', 
     description: 'Capturing the first promise of a lifelong journey together.', 
-    image: '/assets/Engagement/1DSC08499%20copy.jpg',
+    image: '/assets/Engagement/02.jpg',
     href: '/gallery?category=engagement',
-    imagePosition: 'object-top'
+    imagePosition: 'object-[50%_58%]'
   },
   { 
     title: 'Pre-wedding', 
@@ -201,9 +201,10 @@ const OccasionGrid = () => {
                           quality={75}
                           className={`object-cover transition-transform duration-700 group-hover:scale-110 ${
                             (item as any).imagePosition || (
-                              item.title?.toLowerCase().includes('maternity') || 
-                              item.title?.toLowerCase().includes('engagement')
+                              item.title?.toLowerCase().includes('maternity')
                                 ? 'object-top' 
+                                : item.title?.toLowerCase().includes('engagement')
+                                ? 'object-[50%_58%]'
                                 : (item.title?.toLowerCase().includes('pre-wedding') || item.title?.toLowerCase().includes('prewedding'))
                                 ? 'object-[50%_75%]'
                                 : 'object-center'
