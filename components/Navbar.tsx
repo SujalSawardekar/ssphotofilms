@@ -164,7 +164,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
               "w-full pt-4 transition-all duration-500",
-              darkColors ? "glass-nav-light" : "glass-nav-dark"
+              darkColors ? "glass-nav-light" : "glass-nav-dark [text-shadow:0_1px_8px_rgba(0,0,0,0.28)]"
             )}
           >
             {/* Top Utility Bar */}
@@ -219,10 +219,10 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                       <Link 
                         href={dashboardLink} 
                         className={cn(
-                          "px-5 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-full backdrop-blur-xl",
+                          "px-5 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-full backdrop-blur-md",
                           darkColors
-                            ? "bg-dark/75 text-white border border-dark/20 shadow-[0_6px_20px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-gold/85 hover:text-dark hover:border-gold/60"
-                            : "bg-white/20 text-white border border-white/35 shadow-[0_6px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-gold/85 hover:text-dark hover:border-gold/70"
+                            ? "bg-dark/65 text-white border border-dark/20 shadow-[0_6px_18px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-gold/85 hover:text-dark hover:border-gold/60"
+                            : "bg-white/10 text-white border border-white/40 shadow-[0_4px_18px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.5)] hover:bg-white/25 hover:border-white/70"
                         )}
                       >
                         {user.name.split(' ')[0]}
@@ -231,10 +231,10 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                         onClick={logout}
                         aria-label="Logout"
                         className={cn(
-                          "p-2 rounded-full backdrop-blur-xl transition-all duration-300 cursor-pointer",
+                          "p-2 rounded-full backdrop-blur-md transition-all duration-300 cursor-pointer",
                           darkColors
                             ? "bg-dark/5 border border-dark/15 text-dark/65 hover:text-red-600 hover:bg-red-500/10 hover:border-red-500/30"
-                            : "bg-white/10 border border-white/25 text-white/75 hover:text-red-300 hover:bg-red-500/20 hover:border-red-400/40"
+                            : "bg-white/10 border border-white/30 text-white/85 hover:text-red-300 hover:bg-red-500/20 hover:border-red-400/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
                         )}
                       >
                         <LogOut size={14}/>
@@ -244,10 +244,10 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                     <Link 
                       href="/login"
                       className={cn(
-                        "px-8 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-full backdrop-blur-xl",
+                        "px-8 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-full backdrop-blur-md",
                         darkColors
-                          ? "bg-dark/75 text-white border border-dark/20 shadow-[0_6px_20px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-gold/85 hover:text-dark hover:border-gold/60"
-                          : "bg-white/20 text-white border border-white/35 shadow-[0_6px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-gold/85 hover:text-dark hover:border-gold/70"
+                          ? "bg-dark/65 text-white border border-dark/20 shadow-[0_6px_18px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-gold/85 hover:text-dark hover:border-gold/60"
+                          : "bg-white/10 text-white border border-white/40 shadow-[0_4px_18px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.5)] hover:bg-white/25 hover:border-white/70"
                       )}
                     >
                       LOGIN
