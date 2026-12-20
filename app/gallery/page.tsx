@@ -7,7 +7,7 @@ import GalleryColumnLayout from '@/components/GalleryColumnLayout';
 
 const GalleryPage = () => {
   return (
-    <main className="min-h-screen bg-background pt-[108px] md:pt-[136px]">
+    <main className="min-h-screen bg-background pt-[116px] md:pt-[176px]">
       <Navbar transparentDarkText={true} />
       
       {/* The main interactive gallery system */}
