@@ -41,6 +41,7 @@ export default function ServicesPage() {
     isPreview, 
     services: cmsServices, 
     gallery: cmsGallery,
+    isLoading: isCmsLoading,
     updatePackage, 
     addPackage, 
     deletePackage, 
@@ -143,10 +144,11 @@ export default function ServicesPage() {
     return () => clearInterval(timer);
   }, [activeCategoryId, pooledPhotos.length]);
 
-  if (!activeCategory) {
+  if ((isCmsLoading && cmsServices.length === 0) || !activeCategory) {
     return (
-      <main className="relative min-h-screen bg-white text-dark flex items-center justify-center font-cinzel">
-        Loading Services...
+      <main className="relative min-h-screen bg-white text-dark flex flex-col items-center justify-center font-cinzel gap-4">
+        <div className="w-8 h-8 border-2 border-dark/20 border-t-gold rounded-full animate-spin" />
+        <span className="text-xs tracking-[0.3em] uppercase text-secondary">Loading Services...</span>
       </main>
     );
   }
