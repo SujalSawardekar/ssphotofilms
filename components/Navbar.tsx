@@ -62,27 +62,19 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
   return (
     <header
       className={cn(
-        "fixed left-0 w-full z-[120] isolate transition-all duration-500 ease-in-out font-manrope",
+        "fixed left-0 right-0 w-full z-[150] transition-all duration-300 ease-in-out font-manrope",
         showEditorOffset ? "top-16" : "top-0",
         isScrolled ? "py-3 px-4 md:px-8" : "py-0 px-0 bg-transparent"
       )}
-      style={{ transform: 'translate3d(0,0,0)' }}
     >
-      
-      <AnimatePresence mode="wait">
-        {/* =========================================================================
-            VARIANT 1: SHORTER COMPACT LUXURY BAR (Active AFTER Hero Section)
-            Smoothly glides down as you exit the hero section, stays pinned on scroll.
-           ========================================================================= */}
-        {isScrolled ? (
-          <motion.div
-            key="scrolled-compact-pill"
-            initial={{ opacity: 0, y: -24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -18, scale: 0.96 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 max-w-[1080px] mx-auto px-5 py-2.5 rounded-full glass-pill-dark flex items-center justify-between"
-          >
+      {/* =========================================================================
+          VARIANT 1: SHORTER COMPACT LUXURY BAR (Active AFTER Hero Section)
+          Smoothly appears as you exit the hero section, stays pinned on scroll.
+         ========================================================================= */}
+      {isScrolled ? (
+        <div
+          className="max-w-[1080px] mx-auto px-5 py-2.5 rounded-full glass-pill-dark flex items-center justify-between transition-all duration-300"
+        >
             {/* Left: Shorter Compact Logo */}
             <Link href="/" className="flex items-center space-x-2 group">
               <div className="h-7 w-28 md:w-32 relative">
@@ -153,20 +145,15 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                 {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
             </div>
-          </motion.div>
+          </div>
         ) : (
           /* =========================================================================
               VARIANT 2: GRAND EDITORIAL HEADER (Active inside Hero Section)
               Spacious transparent header with top utility row + centered grand logo.
              ========================================================================= */
-          <motion.div
-            key="grand-hero-navbar"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className={cn(
-              "w-full pt-4 transition-all duration-500",
+              "w-full pt-4 transition-all duration-300",
               darkColors ? "glass-nav-light" : "glass-nav-dark [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]"
             )}
           >
@@ -311,9 +298,8 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                 {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
       {/* =========================================================================
           MOBILE MENU DRAWER OVERLAY
