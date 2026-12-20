@@ -310,7 +310,7 @@ export default function WeddingCustomQuoteModal({ isOpen, onClose }: WeddingCust
                     <button
                       type="button"
                       onClick={resetAndClose}
-                      className="w-full sm:w-auto bg-[#424340] hover:bg-gold hover:text-dark text-white px-8 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-[0.25em] transition-all cursor-pointer"
+                      className="w-full sm:w-auto glass-btn-dark px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.25em] transition-all cursor-pointer"
                     >
                       Back to Services
                     </button>
@@ -620,7 +620,7 @@ export default function WeddingCustomQuoteModal({ isOpen, onClose }: WeddingCust
                     type="submit"
                     form="wedding-custom-quote-form"
                     disabled={submitting}
-                    className="flex-1 sm:flex-none bg-[#424340] hover:bg-gold hover:text-dark text-white px-8 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-[0.3em] inline-flex items-center justify-center gap-2 transition-all duration-500 relative overflow-hidden group shadow-lg disabled:opacity-60 cursor-pointer"
+                    className="flex-1 sm:flex-none glass-btn-dark px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.3em] inline-flex items-center justify-center gap-2 transition-all duration-500 relative overflow-hidden group disabled:opacity-60 cursor-pointer"
                   >
                     {submitting ? (
                       <>

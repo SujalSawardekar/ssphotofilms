@@ -212,7 +212,7 @@ const OccasionGrid = () => {
                         />
                         
                         {(!editMode || isPreview) && (
-                          <Link href={item.href || '#'} className="absolute top-5 right-5 w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-md overflow-hidden">
+                          <Link href={item.href || '#'} className="absolute top-5 right-5 w-14 h-14 rounded-full bg-white/55 backdrop-blur-xl border border-white/75 shadow-[0_8px_24px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] hover:bg-white/85 flex items-center justify-center overflow-hidden transition-all duration-300">
                             <div className="relative h-6 w-6 overflow-hidden text-dark">
                                <div className="absolute top-0 left-0 w-full h-full transition-all duration-500 group-hover:-translate-y-10 group-hover:translate-x-10">
                                  <ArrowIcon className="w-full h-full" />

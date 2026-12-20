@@ -211,10 +211,10 @@ const ContactPage = () => {
 
                 <button
                   type="submit"
-                  className="bg-[#3A3A3A] text-white px-12 py-5 rounded-xl text-[10px] font-black tracking-[0.4em] uppercase transition-all duration-500 relative overflow-hidden group shadow-2xl hover:bg-dark hover:scale-105"
+                  className="glass-btn-dark px-12 py-5 rounded-full text-[10px] font-black tracking-[0.4em] uppercase transition-all duration-500 relative overflow-hidden group hover:-translate-y-0.5 cursor-pointer"
                 >
                   <span className="relative z-10">SUBMIT</span>
-                  <div className="absolute top-0 -left-full w-full h-full bg-white/10 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
+                  <div className="absolute top-0 -left-full w-full h-full bg-white/15 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
                 </button>
               </form>
             </motion.div>

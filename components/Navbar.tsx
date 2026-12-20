@@ -63,7 +63,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
     <header className={cn(
       "fixed left-0 w-full z-[100] transition-all duration-500 ease-in-out font-manrope",
       showEditorOffset ? "top-16" : "top-0",
-      isScrolled ? "py-3 px-4 md:px-8" : "py-4 px-0 bg-transparent"
+      isScrolled ? "py-3 px-4 md:px-8" : "py-0 px-0 bg-transparent"
     )}>
       
       <AnimatePresence mode="wait">
@@ -78,7 +78,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -18, scale: 0.96 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-[1080px] mx-auto px-5 py-2.5 rounded-full bg-dark/90 backdrop-blur-xl border border-gold/30 shadow-[0_10px_35px_rgba(0,0,0,0.4)] flex items-center justify-between"
+            className="max-w-[1080px] mx-auto px-5 py-2.5 rounded-full glass-pill-dark flex items-center justify-between"
           >
             {/* Left: Shorter Compact Logo */}
             <Link href="/" className="flex items-center space-x-2 group">
@@ -124,18 +124,18 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                 <div className="flex items-center space-x-2">
                   <Link 
                     href={dashboardLink} 
-                    className="px-3.5 py-1 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-gold/20 text-gold border border-gold/40 hover:bg-gold hover:text-dark rounded-full transition-all"
+                    className="px-4 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-gold/25 backdrop-blur-md text-gold border border-gold/50 hover:bg-gold/85 hover:text-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] rounded-full transition-all"
                   >
                     {user.name.split(' ')[0]}
                   </Link>
-                  <button onClick={logout} className="text-white/60 hover:text-red-400 p-1 transition-colors">
+                  <button onClick={logout} className="text-white/75 hover:text-red-400 p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 hover:border-red-400/40 transition-all cursor-pointer">
                     <LogOut size={13}/>
                   </button>
                 </div>
               ) : (
                 <Link 
                   href="/login"
-                  className="hidden sm:inline-flex items-center px-4 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-white/10 hover:bg-gold hover:text-dark text-white border border-white/20 hover:border-gold rounded-full transition-all"
+                  className="hidden sm:inline-flex items-center px-5 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-white/15 backdrop-blur-md hover:bg-gold/85 hover:text-dark text-white border border-white/30 hover:border-gold/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] rounded-full transition-all"
                 >
                   <span>LOGIN</span>
                 </Link>
@@ -143,7 +143,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
 
               {/* Mobile Menu Button on Shorter Bar */}
               <button
-                className="md:hidden p-1 text-white/90 hover:text-gold transition-colors"
+                className="md:hidden p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 hover:text-gold hover:border-gold/50 transition-all cursor-pointer"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label="Toggle Navigation"
               >
@@ -162,7 +162,10 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full"
+            className={cn(
+              "w-full pt-4 transition-all duration-500",
+              darkColors ? "glass-nav-light" : "glass-nav-dark"
+            )}
           >
             {/* Top Utility Bar */}
             <div className={cn(
@@ -212,20 +215,28 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                   </div>
 
                   {user ? (
-                    <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-3">
                       <Link 
                         href={dashboardLink} 
                         className={cn(
-                          "px-5 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-[4px]",
-                          darkColors ? "bg-dark text-white hover:bg-gold hover:text-dark" : "bg-white text-dark hover:bg-gold"
+                          "px-5 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-full backdrop-blur-xl",
+                          darkColors
+                            ? "bg-dark/75 text-white border border-dark/20 shadow-[0_6px_20px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-gold/85 hover:text-dark hover:border-gold/60"
+                            : "bg-white/20 text-white border border-white/35 shadow-[0_6px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-gold/85 hover:text-dark hover:border-gold/70"
                         )}
                       >
                         {user.name.split(' ')[0]}
                       </Link>
-                      <button onClick={logout} className={cn(
-                        "transition-colors",
-                        darkColors ? "text-dark/50 hover:text-red-500" : "text-white/50 hover:text-white"
-                      )}>
+                      <button
+                        onClick={logout}
+                        aria-label="Logout"
+                        className={cn(
+                          "p-2 rounded-full backdrop-blur-xl transition-all duration-300 cursor-pointer",
+                          darkColors
+                            ? "bg-dark/5 border border-dark/15 text-dark/65 hover:text-red-600 hover:bg-red-500/10 hover:border-red-500/30"
+                            : "bg-white/10 border border-white/25 text-white/75 hover:text-red-300 hover:bg-red-500/20 hover:border-red-400/40"
+                        )}
+                      >
                         <LogOut size={14}/>
                       </button>
                     </div>
@@ -233,8 +244,10 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                     <Link 
                       href="/login"
                       className={cn(
-                        "px-8 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-[5px]",
-                        darkColors ? "bg-dark text-white hover:bg-gold hover:text-dark" : "bg-white text-dark hover:bg-gold"
+                        "px-8 py-2 text-xs uppercase font-bold tracking-widest transition-all duration-300 rounded-full backdrop-blur-xl",
+                        darkColors
+                          ? "bg-dark/75 text-white border border-dark/20 shadow-[0_6px_20px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-gold/85 hover:text-dark hover:border-gold/60"
+                          : "bg-white/20 text-white border border-white/35 shadow-[0_6px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-gold/85 hover:text-dark hover:border-gold/70"
                       )}
                     >
                       LOGIN
@@ -286,11 +299,16 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
                 />
               </Link>
               <button
-                className={cn("p-2 transition-colors", darkColors ? "text-dark" : "text-white")}
+                className={cn(
+                  "p-2 rounded-full backdrop-blur-xl transition-all cursor-pointer",
+                  darkColors
+                    ? "bg-white/55 border border-dark/15 text-dark hover:border-gold/60"
+                    : "bg-white/15 border border-white/30 text-white hover:border-gold/60"
+                )}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label="Toggle Mobile Menu"
               >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
           </motion.div>
@@ -307,7 +325,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-4 top-16 bg-dark/95 backdrop-blur-2xl border border-gold/30 rounded-2xl md:hidden overflow-hidden shadow-2xl z-[110]"
+            className="fixed inset-x-4 top-20 glass-pill-dark rounded-2xl md:hidden overflow-hidden z-[110]"
           >
             <div className="flex flex-col items-center py-8 space-y-6">
               {navLinks.map((link, i) => (

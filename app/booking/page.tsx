@@ -517,11 +517,11 @@ function BookingFormContent() {
                       <button 
                         type="submit"
                         disabled={loading}
-                        className="w-full max-w-sm py-6 bg-[#4A4D4A] text-white text-[12px] font-black tracking-[0.4em] uppercase rounded-xl hover:bg-gold hover:text-dark transition-all duration-500 relative overflow-hidden group shadow-xl shadow-dark/10 disabled:opacity-50"
+                        className="w-full max-w-sm py-6 glass-btn-dark text-[12px] font-black tracking-[0.4em] uppercase rounded-full transition-all duration-500 relative overflow-hidden group hover:-translate-y-0.5 disabled:opacity-50 cursor-pointer"
                       >
                          <span className="relative z-10 flex items-center justify-center">{loading ? "PROCESSING..." : "PROCEED TO PAY"}</span>
                           {/* Shimmer Effect */}
-                          <div className="absolute top-0 -left-full w-full h-full bg-white/10 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
+                          <div className="absolute top-0 -left-full w-full h-full bg-white/15 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
                       </button>
                    </div>
                 </form>

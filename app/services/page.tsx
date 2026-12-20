@@ -211,13 +211,13 @@ export default function ServicesPage() {
                   <button
                     type="button"
                     onClick={() => setIsCustomQuoteOpen(true)}
-                    className="group relative inline-flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full bg-gradient-to-r from-[#F5F2ED] via-white to-[#F5F2ED] border border-gold/50 hover:border-gold shadow-[0_8px_24px_-10px_rgba(197,160,89,0.55)] hover:shadow-[0_12px_28px_-8px_rgba(197,160,89,0.75)] transition-all duration-500 overflow-hidden cursor-pointer hover:-translate-y-0.5"
+                    className="group relative inline-flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full glass-btn-gold transition-all duration-500 overflow-hidden cursor-pointer hover:-translate-y-0.5"
                   >
                     {/* Subtle diagonal sheen */}
-                    <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-gold/20 to-transparent skew-x-[35deg] group-hover:left-[150%] transition-all duration-1000 pointer-events-none" />
+                    <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-[35deg] group-hover:left-[150%] transition-all duration-1000 pointer-events-none" />
 
                     {/* Gold Icon Medallion */}
-                    <span className="relative z-10 w-8 h-8 rounded-full bg-[#424340] group-hover:bg-dark text-gold flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105 shadow-inner">
+                    <span className="relative z-10 w-8 h-8 rounded-full bg-dark/80 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
                       <Sparkles size={13} />
                     </span>
 
@@ -260,9 +260,9 @@ export default function ServicesPage() {
             {/* Enquire Now Row */}
             <div className="flex items-center justify-between mb-8">
               <span className="text-lg font-bold text-dark">Get Custom Pricing</span>
-              <a href="/contact" className="bg-[#424340] text-white px-8 py-3.5 text-[10px] items-center justify-center inline-flex rounded-xl uppercase tracking-[0.3em] font-bold hover:bg-gold hover:text-dark transition-all duration-500 relative overflow-hidden group shadow-xl">
+              <a href="/contact" className="glass-btn-dark px-8 py-3.5 text-[10px] items-center justify-center inline-flex rounded-full uppercase tracking-[0.3em] font-bold transition-all duration-500 relative overflow-hidden group hover:-translate-y-0.5">
                 <span className="relative z-10">ENQUIRE NOW</span>
-                <div className="absolute top-0 -left-full w-full h-full bg-white/10 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
+                <div className="absolute top-0 -left-full w-full h-full bg-white/15 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
               </a>
             </div>
 
@@ -532,10 +532,10 @@ export default function ServicesPage() {
             <div className="flex flex-col sm:flex-row items-center gap-6 mb-8">
               <Link 
                 href={`/booking?package=${encodeURIComponent(activePackage?.title || '')}&event=${encodeURIComponent(activeCategory.label)}${expandedPackageIdx !== null && bothSideSelections[expandedPackageIdx] ? '&bothSide=true' : ''}${expandedPackageIdx !== null && reelSelections[expandedPackageIdx] ? '&reel=true' : ''}`}
-                className="bg-[#424340] inline-block text-white px-12 py-5 rounded-xl text-[10px] font-black tracking-[0.4em] uppercase transition-all duration-500 relative overflow-hidden group shadow-2xl hover:scale-105 text-center w-full sm:w-auto"
+                className="glass-btn-dark inline-block px-12 py-5 rounded-full text-[10px] font-black tracking-[0.4em] uppercase transition-all duration-500 relative overflow-hidden group hover:-translate-y-0.5 text-center w-full sm:w-auto"
               >
                 <span className="relative z-10">BOOK NOW</span>
-                <div className="absolute top-0 -left-full w-full h-full bg-white/10 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
+                <div className="absolute top-0 -left-full w-full h-full bg-white/15 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
               </Link>
 
               {activeCategory.pdfUrl && (
@@ -543,10 +543,10 @@ export default function ServicesPage() {
                   href={activeCategory.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white border-2 border-dark/10 inline-block text-dark px-12 py-5 rounded-xl text-[10px] font-black tracking-[0.4em] uppercase transition-all duration-500 relative overflow-hidden group hover:bg-dark hover:text-white hover:border-dark text-center w-full sm:w-auto"
+                  className="glass-btn-light inline-block text-dark px-12 py-5 rounded-full text-[10px] font-black tracking-[0.4em] uppercase transition-all duration-500 relative overflow-hidden group hover:-translate-y-0.5 text-center w-full sm:w-auto"
                 >
                   <span className="relative z-10">CHECKOUT FOR MORE INFO</span>
-                  <div className="absolute top-0 -left-full w-full h-full bg-white/5 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
+                  <div className="absolute top-0 -left-full w-full h-full bg-white/25 skew-x-[45deg] group-hover:left-[200%] transition-all duration-1000 z-0" />
                 </a>
               )}
             </div>
@@ -648,13 +648,13 @@ export default function ServicesPage() {
                   <div className="absolute inset-0 flex items-center justify-between px-8 z-20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity">
                     <button 
                       onClick={(e) => { e.preventDefault(); prevGallery(); }}
-                      className="pointer-events-auto p-4 bg-white/10 hover:bg-white text-white hover:text-dark rounded-full transition-all duration-500 scale-90 md:scale-100"
+                      className="pointer-events-auto p-4 bg-white/15 backdrop-blur-xl border border-white/30 hover:bg-white/85 text-white hover:text-dark shadow-[0_8px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.4)] rounded-full transition-all duration-500 scale-90 md:scale-100"
                     >
                       <GalleryArrow className="w-6 h-6 rotate-180" />
                     </button>
                     <button 
                       onClick={(e) => { e.preventDefault(); nextGallery(); }}
-                      className="pointer-events-auto p-4 bg-white/10 hover:bg-white text-white hover:text-dark rounded-full transition-all duration-500 scale-90 md:scale-100"
+                      className="pointer-events-auto p-4 bg-white/15 backdrop-blur-xl border border-white/30 hover:bg-white/85 text-white hover:text-dark shadow-[0_8px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.4)] rounded-full transition-all duration-500 scale-90 md:scale-100"
                     >
                       <GalleryArrow className="w-6 h-6" />
                     </button>
