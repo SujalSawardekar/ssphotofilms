@@ -8,7 +8,7 @@ import EditableImage from './EditableImage';
 import Studio360Modal from './Studio360Modal';
 
 const DEFAULT_IMAGES = [
-  "/assets/hero-bg4.jpg",
+  "/assets/hero-bg5.jpg",
   "/assets/type/01.jpg.jpeg",
   "/assets/prewedding/1ssp08645-copy.jpg",
   "/assets/type/1DSC03229 copy.jpg.jpeg",
@@ -65,7 +65,7 @@ const HeroSection = () => {
               alt="Hero Background"
               fill
               priority
-              className={`object-cover ${images[currentIndex]?.includes('hero-bg4') ? 'object-[50%_80%]' : 'object-center'}`}
+              className={`object-cover ${images[currentIndex]?.includes('hero-bg5') ? 'object-[50%_75%]' : 'object-center'}`}
               sizes="100vw"
             />
           </motion.div>

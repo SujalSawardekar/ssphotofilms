@@ -26,7 +26,7 @@ export async function ensureCmsData() {
           where: { key: 'home.hero.images' },
           update: {
             value: JSON.stringify([
-              "/assets/hero-bg4.jpg",
+              "/assets/hero-bg5.jpg",
               "/assets/type/01.jpg.jpeg",
               "/assets/prewedding/1ssp08645-copy.jpg",
               "/assets/type/1DSC03229 copy.jpg.jpeg",
@@ -36,7 +36,7 @@ export async function ensureCmsData() {
           create: {
             key: 'home.hero.images',
             value: JSON.stringify([
-              "/assets/hero-bg4.jpg",
+              "/assets/hero-bg5.jpg",
               "/assets/type/01.jpg.jpeg",
               "/assets/prewedding/1ssp08645-copy.jpg",
               "/assets/type/1DSC03229 copy.jpg.jpeg",
@@ -58,7 +58,7 @@ export async function ensureCmsData() {
       "home.hero.title": "CAPTURING LOVE STORIES",
       "home.hero.subtitle": "UNSCRIPTED. RAW. AUTHENTIC",
       "home.hero.images": JSON.stringify([
-        "/assets/hero-bg4.jpg",
+        "/assets/hero-bg5.jpg",
         "/assets/type/01.jpg.jpeg",
         "/assets/prewedding/1ssp08645-copy.jpg",
         "/assets/type/1DSC03229 copy.jpg.jpeg",
