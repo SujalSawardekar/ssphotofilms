@@ -93,14 +93,15 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="aspect-[3/4] w-full bg-dark/10 rounded overflow-hidden shadow-xl"
+            className="relative aspect-[3/4] w-full bg-dark/10 rounded overflow-hidden shadow-xl"
           >
             <EditableImage
               cmsKey="about.meet.image"
               defaultVal="/assets/about-photo.jpg"
               alt="Shreyas Sawardekar"
               fill
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
+              sizes="(max-width: 768px) 100vw, 42vw"
             />
           </motion.div>
         </div>
