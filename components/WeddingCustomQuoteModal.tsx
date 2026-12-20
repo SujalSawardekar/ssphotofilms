@@ -12,7 +12,6 @@ import {
   Phone,
   Mail,
   User,
-  Sparkles,
   Loader2,
   MessageCircle,
   AlertCircle
@@ -235,10 +234,6 @@ export default function WeddingCustomQuoteModal({ isOpen, onClose }: WeddingCust
             {/* Header */}
             <div className="bg-[#F5F2ED] border-b border-dark/10 px-6 sm:px-8 py-5 flex items-start justify-between gap-4 shrink-0">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[#9A6B2F] text-[9px] font-black uppercase tracking-[0.25em] mb-2">
-                  <Sparkles size={11} />
-                  <span>Wedding Only</span>
-                </div>
                 <h2
                   id="custom-quote-title"
                   className="text-2xl sm:text-3xl font-cinzel font-bold text-dark tracking-wide"

@@ -201,28 +201,61 @@ export default function ServicesPage() {
           
           {/* Left Column: Accordion */}
           <div className="w-full lg:w-1/2 flex flex-col">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <h2 className="text-3xl lg:text-4xl font-cinzel font-bold text-dark">
                 Pricing Plans<span className="text-gold">.</span>
               </h2>
 
-              {/* Add Package Button in Edit Mode */}
-              {editMode && !isPreview && (
-                <button
-                  onClick={() => addPackage(activeCategoryId, {
-                    title: "New Package",
-                    originalPrice: "50,000",
-                    discountPrice: "40,000",
-                    features: ["Feature 1", "Feature 2"],
-                    imageSrc: "/assets/occasion-wedding.jpg",
-                    captionTitle: "Package Capture",
-                    captionSubtitle: "Details"
-                  })}
-                  className="bg-gold hover:bg-dark hover:text-white text-dark font-manrope font-bold text-xs uppercase tracking-widest px-4 py-2 rounded-xl transition-all duration-300 shadow"
-                >
-                  + Add Package
-                </button>
-              )}
+              <div className="flex items-center gap-3 flex-wrap">
+                {isWeddingCategory && (
+                  <button
+                    type="button"
+                    onClick={() => setIsCustomQuoteOpen(true)}
+                    className="group relative inline-flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full bg-gradient-to-r from-[#F5F2ED] via-white to-[#F5F2ED] border border-gold/50 hover:border-gold shadow-[0_8px_24px_-10px_rgba(197,160,89,0.55)] hover:shadow-[0_12px_28px_-8px_rgba(197,160,89,0.75)] transition-all duration-500 overflow-hidden cursor-pointer hover:-translate-y-0.5"
+                  >
+                    {/* Subtle diagonal sheen */}
+                    <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-gold/20 to-transparent skew-x-[35deg] group-hover:left-[150%] transition-all duration-1000 pointer-events-none" />
+
+                    {/* Gold Icon Medallion */}
+                    <span className="relative z-10 w-8 h-8 rounded-full bg-[#424340] group-hover:bg-dark text-gold flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105 shadow-inner">
+                      <Sparkles size={13} />
+                    </span>
+
+                    {/* Editorial Label */}
+                    <span className="relative z-10 flex flex-col items-start leading-tight text-left">
+                      <span className="text-[8px] font-black uppercase tracking-[0.28em] text-[#9A6B2F]">
+                        Tailored Plan
+                      </span>
+                      <span className="text-xs font-cinzel font-bold uppercase tracking-[0.14em] text-dark">
+                        Custom Quote
+                      </span>
+                    </span>
+
+                    {/* Divider + Gliding Arrow */}
+                    <span className="relative z-10 pl-2.5 ml-0.5 border-l border-gold/30 text-[#9A6B2F] group-hover:text-dark transition-colors">
+                      <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" />
+                    </span>
+                  </button>
+                )}
+
+                {/* Add Package Button in Edit Mode */}
+                {editMode && !isPreview && (
+                  <button
+                    onClick={() => addPackage(activeCategoryId, {
+                      title: "New Package",
+                      originalPrice: "50,000",
+                      discountPrice: "40,000",
+                      features: ["Feature 1", "Feature 2"],
+                      imageSrc: "/assets/occasion-wedding.jpg",
+                      captionTitle: "Package Capture",
+                      captionSubtitle: "Details"
+                    })}
+                    className="bg-gold hover:bg-dark hover:text-white text-dark font-manrope font-bold text-xs uppercase tracking-widest px-4 py-2 rounded-xl transition-all duration-300 shadow"
+                  >
+                    + Add Package
+                  </button>
+                )}
+              </div>
             </div>
             
             <p className="text-sm font-semibold mb-10 pb-8 border-b border-dark/10 text-dark">
@@ -498,35 +531,6 @@ export default function ServicesPage() {
                   </div>
                 );
               })}
-
-              {/* Wedding Only Custom Quote Option */}
-              {isWeddingCategory && (
-                <button
-                  type="button"
-                  onClick={() => setIsCustomQuoteOpen(true)}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between w-full py-5 px-6 transition-all duration-300 gap-3 border border-gold/40 hover:border-gold bg-[#F5F2ED] hover:bg-gold/10 rounded-xl group cursor-pointer shadow-sm"
-                >
-                  <div className="flex flex-col items-start text-left gap-1.5">
-                    <div className="flex items-center flex-wrap gap-2.5">
-                      <span className="text-lg md:text-xl font-cinzel font-bold tracking-wide text-dark uppercase">
-                        Custom Quote
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/40 text-[#9A6B2F] text-[9px] font-black uppercase tracking-[0.2em]">
-                        <Sparkles size={10} />
-                        Wedding Only
-                      </span>
-                    </div>
-                    <span className="text-xs text-secondary font-medium">
-                      Tailor days, functions, candid/cinematic services &amp; tentative budget
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0 text-[10px] font-black uppercase tracking-[0.25em] text-dark group-hover:text-[#9A6B2F] transition-colors">
-                    <span>Get Quote</span>
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </button>
-              )}
             </div>
 
             {/* Action Buttons */}
