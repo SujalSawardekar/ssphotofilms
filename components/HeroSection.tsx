@@ -8,10 +8,11 @@ import EditableImage from './EditableImage';
 import Studio360Modal from './Studio360Modal';
 
 const DEFAULT_IMAGES = [
-  "/assets/type/hero-slide1.png",
+  "/assets/hero-bg4.jpg",
   "/assets/type/01.jpg.jpeg",
   "/assets/prewedding/1ssp08645-copy.jpg",
   "/assets/type/1DSC03229 copy.jpg.jpeg",
+  "/assets/type/hero-slide1.png",
 ];
 
 const HeroSection = () => {

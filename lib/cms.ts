@@ -26,19 +26,21 @@ export async function ensureCmsData() {
           where: { key: 'home.hero.images' },
           update: {
             value: JSON.stringify([
-              "/assets/type/hero-slide1.png",
+              "/assets/hero-bg4.jpg",
               "/assets/type/01.jpg.jpeg",
               "/assets/prewedding/1ssp08645-copy.jpg",
-              "/assets/type/1DSC03229 copy.jpg.jpeg"
+              "/assets/type/1DSC03229 copy.jpg.jpeg",
+              "/assets/type/hero-slide1.png"
             ])
           },
           create: {
             key: 'home.hero.images',
             value: JSON.stringify([
-              "/assets/type/hero-slide1.png",
+              "/assets/hero-bg4.jpg",
               "/assets/type/01.jpg.jpeg",
               "/assets/prewedding/1ssp08645-copy.jpg",
-              "/assets/type/1DSC03229 copy.jpg.jpeg"
+              "/assets/type/1DSC03229 copy.jpg.jpeg",
+              "/assets/type/hero-slide1.png"
             ])
           }
         });
@@ -56,10 +58,11 @@ export async function ensureCmsData() {
       "home.hero.title": "CAPTURING LOVE STORIES",
       "home.hero.subtitle": "UNSCRIPTED. RAW. AUTHENTIC",
       "home.hero.images": JSON.stringify([
-        "/assets/type/hero-slide1.png",
+        "/assets/hero-bg4.jpg",
         "/assets/type/01.jpg.jpeg",
         "/assets/prewedding/1ssp08645-copy.jpg",
-        "/assets/type/1DSC03229 copy.jpg.jpeg"
+        "/assets/type/1DSC03229 copy.jpg.jpeg",
+        "/assets/type/hero-slide1.png"
       ]),
       // Home About Teaser
       "home.about.title": "FOR THE LOVE OF ART \n AND TIMELESS MEMORIES",
