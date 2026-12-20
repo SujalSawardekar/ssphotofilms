@@ -183,13 +183,29 @@ export default function WeddingCustomQuoteModal({ isOpen, onClose }: WeddingCust
 
     setSubmitting(true);
     try {
+      const summary = buildSummaryText();
       await addQuery({
         name: name.trim(),
         email: email.trim(),
         userEmail: user?.email || email.trim(),
-        message: buildSummaryText()
+        message: summary
       });
+
+      const safeSummary = summary.replace(/₹/g, 'Rs. ').replace(/–/g, '-');
+      const targetUrl = `https://wa.me/${normalizedWhatsapp}?text=${encodeURIComponent(
+        `Hello SS Photo & Films!\n\n${safeSummary}`
+      )}`;
+
       setSubmitted(true);
+
+      // Directly open WhatsApp (mobile uses location redirect to avoid popup blockers)
+      if (typeof window !== 'undefined') {
+        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          window.location.href = targetUrl;
+        } else {
+          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        }
+      }
     } catch (err) {
       console.error('Custom quote error:', err);
       setError('Could not submit your request. Please try again or reach out on WhatsApp.');
@@ -202,7 +218,7 @@ export default function WeddingCustomQuoteModal({ isOpen, onClose }: WeddingCust
   const whatsappNumber = rawWhatsapp.replace(/\D/g, '') || '917741083155';
   const normalizedWhatsapp = whatsappNumber.length === 10 ? `91${whatsappNumber}` : whatsappNumber;
   const whatsappUrl = `https://wa.me/${normalizedWhatsapp}?text=${encodeURIComponent(
-    `Hello SS Photo & Films!\n\n${buildSummaryText()}`
+    `Hello SS Photo & Films!\n\n${buildSummaryText().replace(/₹/g, 'Rs. ').replace(/–/g, '-')}`
   )}`;
 
   return (
@@ -266,7 +282,7 @@ export default function WeddingCustomQuoteModal({ isOpen, onClose }: WeddingCust
                       Quote Request Sent<span className="text-gold">.</span>
                     </h3>
                     <p className="text-sm text-secondary max-w-md mx-auto leading-relaxed">
-                      Thank you, <span className="font-bold text-dark">{name}</span>. Our team will review your custom wedding plan and share your personalized quote within 24 hours.
+                      Thank you, <span className="font-bold text-dark">{name}</span>. Your details are saved and WhatsApp is opening automatically so you can send your quote directly to our team.
                     </p>
                   </div>
 
@@ -305,7 +321,7 @@ export default function WeddingCustomQuoteModal({ isOpen, onClose }: WeddingCust
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1FB858] text-white px-7 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-[0.25em] transition-all shadow-md"
                     >
                       <MessageCircle size={15} />
-                      <span>Send on WhatsApp</span>
+                      <span>Open WhatsApp Again</span>
                     </a>
                     <button
                       type="button"
