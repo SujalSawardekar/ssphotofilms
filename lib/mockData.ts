@@ -109,8 +109,7 @@ export const pricingCategories: ServiceCategory[] = [
           "1 Professional Photographer",
           "1 Traditional Videographer",
           "30 Edited Photos",
-          "All Raw Photos",
-          "Both Side Cover: 39,999/-"
+          "All Raw Photos"
         ],
         imageSrc: "/assets/wedding/Wedding 1/1ssp02947-copy.jpg",
         captionTitle: "Wedding Elegance",
@@ -128,8 +127,7 @@ export const pricingCategories: ServiceCategory[] = [
           "1 Traditional Photographer",
           "1 traditional Videographer",
           "50 Edited Photos",
-          "1 Coffee Table Album (20 Pages)",
-          "Both Side Cover: 64,999/-"
+          "1 Coffee Table Album (20 Pages)"
         ],
         imageSrc: "/assets/wedding/Wedding 2/1ssp-(547)-copy.jpg",
         captionTitle: "Eternal Vows",
@@ -148,8 +146,7 @@ export const pricingCategories: ServiceCategory[] = [
           "2 traditional Videographers",
           "100 Edited Photos",
           "1 Premium Wedding Album (40 Pages)",
-          "Drone Coverage Included",
-          "Both Side Cover: 94,999/-"
+          "Drone Coverage Included"
         ],
         imageSrc: "/assets/wedding/Wedding 3/1DSC04230 copy.jpg",
         captionTitle: "Royal Celebration",
@@ -263,8 +260,7 @@ export const pricingCategories: ServiceCategory[] = [
           "40 PROFESSIONALLY EDITED HD IMAGES",
           "FAMILY PORTRAIT SESSION INCLUDED",
           "1 PREMIUM PHOTO FRAME (SIZE: 8 × 10 INCHES)",
-          "ALL SOFT COPIES PROVIDED",
-          "ADD-ON: CINEMATIC REEL – ₹1,500"
+          "ALL SOFT COPIES PROVIDED"
         ],
         reelPrice: "1,500",
         imageSrc: "/assets/Babyshoot/occasion-birthday.jpg",
@@ -316,8 +312,7 @@ export const pricingCategories: ServiceCategory[] = [
           "3 INDOOR SETUP (CHOOSE THEME FROM OUR CATALOGUE)",
           "2 HRS SESSION",
           "30 HD RESOLUTION EDITED IMAGES",
-          "ALL SOFTCOPY PHOTOS",
-          "ADD-ON: CINEMATIC REEL – ₹1,500"
+          "ALL SOFTCOPY PHOTOS"
         ],
         reelPrice: "1,500",
         imageSrc: "/assets/Maternity/Maternity 3/01.jpg",
@@ -334,8 +329,7 @@ export const pricingCategories: ServiceCategory[] = [
           "40 PROFESSIONALLY EDITED HD IMAGES",
           "FAMILY PORTRAIT SESSION INCLUDED",
           "1 PREMIUM PHOTO FRAME (SIZE: 12 × 18 INCHES)",
-          "ALL SOFT COPIES PROVIDED",
-          "ADD-ON: CINEMATIC REEL – ₹1,500"
+          "ALL SOFT COPIES PROVIDED"
         ],
         reelPrice: "1,500",
         imageSrc: "/assets/Maternity/Maternity 4/11SSP03849 copy.jpg",

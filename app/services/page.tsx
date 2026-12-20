@@ -355,54 +355,26 @@ export default function ServicesPage() {
                               </div>
                             ) : (
                               <ul className="space-y-3 mb-6">
-                                {(pkg.features || []).map((feature: string, fIdx: number) => {
-                                  const isBothSideFeature = feature.toLowerCase().includes("both side");
-                                  const isReelFeature = feature.toLowerCase().includes("reel") && (feature.toLowerCase().includes("add-on") || feature.toLowerCase().includes("cinematic reel"));
-                                  
-                                  return (
+                                {(pkg.features || [])
+                                  .filter((feature: string) => {
+                                    const lower = feature.toLowerCase();
+                                    const isBothSideDuplicate = Boolean(pkg.bothSidePrice) && lower.includes("both side");
+                                    const isReelAddOnDuplicate = Boolean(pkg.reelPrice) && lower.includes("reel") && lower.includes("add-on");
+                                    return !isBothSideDuplicate && !isReelAddOnDuplicate;
+                                  })
+                                  .map((feature: string, fIdx: number) => (
                                     <li 
                                       key={fIdx} 
-                                      onClick={() => {
-                                        if (isBothSideFeature && pkg.bothSidePrice) {
-                                          setBothSideSelections(prev => ({ ...prev, [idx]: !prev[idx] }));
-                                        } else if (isReelFeature && pkg.reelPrice) {
-                                          setReelSelections(prev => ({ ...prev, [idx]: !prev[idx] }));
-                                        }
-                                      }}
-                                      className={`flex items-start transition-all duration-300 ${
-                                        (isBothSideFeature && pkg.bothSidePrice) || (isReelFeature && pkg.reelPrice)
-                                          ? `cursor-pointer p-2 rounded-lg border-2 ${
-                                              (isBothSideFeature && bothSideSelections[idx]) || (isReelFeature && reelSelections[idx])
-                                                ? 'bg-gold/10 border-gold shadow-md' 
-                                                : 'bg-transparent border-dark/5 hover:border-gold/30'
-                                            }` 
-                                          : 'text-dark'
-                                      }`}
+                                      className="flex items-start text-dark"
                                     >
-                                      <div className={`mt-2 shrink-0 mr-3 ${
-                                        (isBothSideFeature && bothSideSelections[idx]) || (isReelFeature && reelSelections[idx])
-                                          ? 'text-gold' 
-                                          : 'text-dark/40'
-                                      }`}>
-                                         {(isBothSideFeature && bothSideSelections[idx]) || (isReelFeature && reelSelections[idx]) 
-                                           ? <CheckCircle2 size={14} /> 
-                                           : <div className="w-1.5 h-1.5 rounded-full bg-current" />}
+                                      <div className="mt-2 shrink-0 mr-3 text-dark/40">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-current" />
                                       </div>
-                                      <div className="flex flex-col">
-                                         <span className={`text-sm md:text-base font-medium leading-relaxed tracking-tight ${(isBothSideFeature || isReelFeature) ? 'font-bold' : ''}`}>
-                                            {feature}
-                                         </span>
-                                         {(isBothSideFeature || isReelFeature) && (
-                                           <span className="text-[9px] font-black uppercase tracking-widest text-gold mt-1">
-                                              {(isBothSideFeature && bothSideSelections[idx]) || (isReelFeature && reelSelections[idx]) 
-                                                ? "Selected ✓" 
-                                                : "Click to select add-on"}
-                                           </span>
-                                         )}
-                                      </div>
+                                      <span className="text-sm md:text-base font-medium leading-relaxed tracking-tight">
+                                        {feature}
+                                      </span>
                                     </li>
-                                  );
-                                })}
+                                  ))}
                               </ul>
                             )}
 
