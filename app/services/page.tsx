@@ -222,13 +222,8 @@ export default function ServicesPage() {
                     </span>
 
                     {/* Editorial Label */}
-                    <span className="relative z-10 flex flex-col items-start leading-tight text-left">
-                      <span className="text-[8px] font-black uppercase tracking-[0.28em] text-[#9A6B2F]">
-                        Tailored Plan
-                      </span>
-                      <span className="text-xs font-cinzel font-bold uppercase tracking-[0.14em] text-dark">
-                        Custom Quote
-                      </span>
+                    <span className="relative z-10 text-xs font-cinzel font-bold uppercase tracking-[0.16em] text-dark py-1.5">
+                      Custom Quote
                     </span>
 
                     {/* Divider + Gliding Arrow */}
