@@ -11,9 +11,10 @@ import { addBooking } from '@/lib/db';
 import { useAuth } from '@/lib/authContext';
 import { useCms } from '@/lib/CmsContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, ArrowRight, ArrowUp, ArrowDown, Trash2 } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ArrowUp, ArrowDown, Trash2, Sparkles } from 'lucide-react';
 import EditableText from '@/components/EditableText';
 import EditableImage from '@/components/EditableImage';
+import WeddingCustomQuoteModal from '@/components/WeddingCustomQuoteModal';
 import { parsePrice, formatPrice } from '@/lib/utils';
 
 // Custom Diagonal Arrow Icon matched to the gallery stories design
@@ -57,6 +58,7 @@ export default function ServicesPage() {
   const [galleryIdx, setGalleryIdx] = useState(0);
   const [bothSideSelections, setBothSideSelections] = useState<Record<number, boolean>>({});
   const [reelSelections, setReelSelections] = useState<Record<number, boolean>>({});
+  const [isCustomQuoteOpen, setIsCustomQuoteOpen] = useState(false);
 
   // Reset active category id if cms data updates
   useEffect(() => {
@@ -98,6 +100,7 @@ export default function ServicesPage() {
       })) || [];
 
   const activeCategory = pricingCategories.find(c => c.id === activeCategoryId) || pricingCategories[0];
+  const isWeddingCategory = activeCategory?.id?.toLowerCase() === 'wedding' || activeCategory?.label?.toLowerCase() === 'wedding';
   
   // Helper to determine coverage label
   const getCoverageLabel = (features: string[]) => {
@@ -495,6 +498,35 @@ export default function ServicesPage() {
                   </div>
                 );
               })}
+
+              {/* Wedding Only Custom Quote Option */}
+              {isWeddingCategory && (
+                <button
+                  type="button"
+                  onClick={() => setIsCustomQuoteOpen(true)}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between w-full py-5 px-6 transition-all duration-300 gap-3 border border-gold/40 hover:border-gold bg-[#F5F2ED] hover:bg-gold/10 rounded-xl group cursor-pointer shadow-sm"
+                >
+                  <div className="flex flex-col items-start text-left gap-1.5">
+                    <div className="flex items-center flex-wrap gap-2.5">
+                      <span className="text-lg md:text-xl font-cinzel font-bold tracking-wide text-dark uppercase">
+                        Custom Quote
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/40 text-[#9A6B2F] text-[9px] font-black uppercase tracking-[0.2em]">
+                        <Sparkles size={10} />
+                        Wedding Only
+                      </span>
+                    </div>
+                    <span className="text-xs text-secondary font-medium">
+                      Tailor days, functions, candid/cinematic services &amp; tentative budget
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 text-[10px] font-black uppercase tracking-[0.25em] text-dark group-hover:text-[#9A6B2F] transition-colors">
+                    <span>Get Quote</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </button>
+              )}
             </div>
 
             {/* Action Buttons */}
@@ -635,6 +667,11 @@ export default function ServicesPage() {
         </div>
 
       </section>
+
+      <WeddingCustomQuoteModal
+        isOpen={isCustomQuoteOpen}
+        onClose={() => setIsCustomQuoteOpen(false)}
+      />
 
       <Footer />
     </main>
