@@ -48,9 +48,9 @@ const DEFAULT_OCCASIONS = [
   { 
     title: 'Engagement', 
     description: 'Capturing the first promise of a lifelong journey together.', 
-    image: '/assets/Engagement/02.jpg',
+    image: '/assets/Enagament Card Image.jpg',
     href: '/gallery?category=engagement',
-    imagePosition: 'object-[50%_58%]'
+    imagePosition: 'object-center'
   },
   { 
     title: 'Pre-wedding', 
@@ -192,7 +192,7 @@ const OccasionGrid = () => {
                     )}
 
                     <div className="flex-1 flex flex-col">
-                      <div className="relative aspect-[4/3] overflow-hidden">
+                      <div className="relative aspect-[4/5] overflow-hidden">
                         <EditableImage 
                           src={item.image} 
                           onChange={(newUrl) => updateOccasion(globalIdx, { image: newUrl })}
@@ -203,8 +203,6 @@ const OccasionGrid = () => {
                             (item as any).imagePosition || (
                               item.title?.toLowerCase().includes('maternity')
                                 ? 'object-top' 
-                                : item.title?.toLowerCase().includes('engagement')
-                                ? 'object-[50%_58%]'
                                 : (item.title?.toLowerCase().includes('pre-wedding') || item.title?.toLowerCase().includes('prewedding'))
                                 ? 'object-[50%_75%]'
                                 : 'object-center'

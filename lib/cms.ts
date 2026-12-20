@@ -23,7 +23,7 @@ export async function ensureCmsData() {
         });
         await prisma.cmsOccasion.updateMany({
           where: { title: { contains: 'Engagement', mode: 'insensitive' } },
-          data: { image: '/assets/Engagement/02.jpg' }
+          data: { image: '/assets/Enagament Card Image.jpg' }
         });
 
         await prisma.cmsContent.upsert({
@@ -138,7 +138,7 @@ export async function ensureCmsData() {
         { title: 'Baby & Kids', description: 'One smile from them can bring happiness worth millions to us.', image: '/assets/type/Babykid.jpeg', href: '/gallery?category=kids', order: 0 },
         { title: 'Wedding', description: 'A magical bond between two souls worth a million stories.', image: '/assets/occasion-wedding.jpg', href: '/gallery?category=wedding', order: 1 },
         { title: 'Maternity', description: 'A tiny heartbeat, a life in our memories and hearts.', image: '/assets/occasion-maternity.jpg', href: '/gallery?category=maternity', order: 2 },
-        { title: 'Engagement', description: 'Capturing the first promise of a lifelong journey together.', image: '/assets/Engagement/02.jpg', href: '/gallery?category=engagement', order: 3 },
+        { title: 'Engagement', description: 'Capturing the first promise of a lifelong journey together.', image: '/assets/Enagament Card Image.jpg', href: '/gallery?category=engagement', order: 3 },
         { title: 'Pre-wedding', description: 'Documenting your unique connection before the big day.', image: '/assets/type/Prewedding Type.jpeg', href: '/gallery?category=pre-wedding', order: 4 },
         { title: 'Haldi', description: 'Vibrant colors and soulful traditions of your celebration.', image: '/assets/type/Haldi Type.jpeg', href: '/gallery?category=haldi', order: 5 }
       ];
