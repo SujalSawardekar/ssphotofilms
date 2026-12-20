@@ -62,101 +62,110 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
   return (
     <header
       className={cn(
-        "fixed left-0 right-0 w-full z-[150] transition-all duration-300 ease-in-out font-manrope",
-        showEditorOffset ? "top-16" : "top-0",
-        isScrolled ? "py-3 px-4 md:px-8" : "py-0 px-0 bg-transparent"
+        "fixed left-0 right-0 w-full z-[150] font-manrope pointer-events-none",
+        showEditorOffset ? "top-16" : "top-0"
       )}
     >
       {/* =========================================================================
-          VARIANT 1: SHORTER COMPACT LUXURY BAR (Active AFTER Hero Section)
-          Smoothly appears as you exit the hero section, stays pinned on scroll.
+          VARIANT 1: ARCHITECTURAL COMPACT GLASS BAR (Active AFTER Hero Section)
+          Crossfades smoothly with the grand header — never unmounts or jumps.
          ========================================================================= */}
-      {isScrolled ? (
-        <div
-          className="max-w-[1080px] mx-auto px-5 py-2.5 rounded-full glass-pill-dark flex items-center justify-between transition-all duration-300"
-        >
-            {/* Left: Shorter Compact Logo */}
-            <Link href="/" className="flex items-center space-x-2 group">
-              <div className="h-7 w-28 md:w-32 relative">
-                <Image 
-                  src="/assets/logo.png" 
-                  alt="SS PHOTO & FILMS" 
-                  fill
-                  priority
-                  className="object-contain brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity" 
-                />
-              </div>
-            </Link>
-
-            {/* Center: Desktop Nav Links */}
-            <nav className="hidden md:flex items-center space-x-7 lg:space-x-9">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={cn(
-                      "text-[11px] lg:text-xs uppercase tracking-[0.22em] font-bold transition-all relative py-1",
-                      isActive ? "text-gold" : "text-white/90 hover:text-white"
-                    )}
-                  >
-                    {link.name}
-                    {isActive && (
-                      <motion.div 
-                        layoutId="compactNavTab"
-                        className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gold rounded-full" 
-                      />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Right: Quick Action / Account / Mobile Toggle */}
-            <div className="flex items-center space-x-3">
-              {user ? (
-                <div className="flex items-center space-x-2">
-                  <Link 
-                    href={dashboardLink} 
-                    className="px-4 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-gold/25 backdrop-blur-md text-gold-light border border-gold/55 hover:bg-gold hover:text-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] rounded-full transition-all"
-                  >
-                    {user.name.split(' ')[0]}
-                  </Link>
-                  <button onClick={logout} aria-label="Logout" className="text-white/85 hover:text-red-400 p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:border-red-400/50 transition-all cursor-pointer">
-                    <LogOut size={13}/>
-                  </button>
-                </div>
-              ) : (
-                <Link 
-                  href="/login"
-                  className="hidden sm:inline-flex items-center px-5 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-white/15 backdrop-blur-md hover:bg-gold/85 hover:text-dark text-white border border-white/30 hover:border-gold/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] rounded-full transition-all"
-                >
-                  <span>LOGIN</span>
-                </Link>
-              )}
-
-              {/* Mobile Menu Button on Shorter Bar */}
-              <button
-                className="md:hidden p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 hover:text-gold hover:border-gold/50 transition-all cursor-pointer"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-label="Toggle Navigation"
-              >
-                {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
+      <div
+        className={cn(
+          "px-4 md:px-8 pt-3 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          isScrolled
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-4 pointer-events-none"
+        )}
+      >
+        <div className="max-w-[1160px] mx-auto px-5 md:px-6 py-2.5 rounded-[14px] glass-pill-dark flex items-center justify-between">
+          {/* Left: Shorter Compact Logo */}
+          <Link href="/" className="flex items-center space-x-2 group">
+            <div className="h-7 w-28 md:w-32 relative">
+              <Image
+                src="/assets/logo.png"
+                alt="SS PHOTO & FILMS"
+                fill
+                priority
+                className="object-contain brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity"
+              />
             </div>
-          </div>
-        ) : (
-          /* =========================================================================
-              VARIANT 2: GRAND EDITORIAL HEADER (Active inside Hero Section)
-              Spacious transparent header with top utility row + centered grand logo.
-             ========================================================================= */
-          <div
-            className={cn(
-              "w-full pt-4 transition-all duration-300",
-              darkColors ? "glass-nav-light" : "glass-nav-dark [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]"
+          </Link>
+
+          {/* Center: Desktop Nav Links */}
+          <nav className="hidden md:flex items-center space-x-7 lg:space-x-9">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={cn(
+                    "text-[11px] lg:text-xs uppercase tracking-[0.22em] font-bold transition-all relative py-1",
+                    isActive ? "text-gold" : "text-white/90 hover:text-white"
+                  )}
+                >
+                  {link.name}
+                  {isActive && (
+                    <span className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-gold rounded-full" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right: Quick Action / Account / Mobile Toggle */}
+          <div className="flex items-center space-x-2.5">
+            {user ? (
+              <div className="flex items-center space-x-2">
+                <Link
+                  href={dashboardLink}
+                  className="px-4 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-gold/25 backdrop-blur-md text-gold-light border border-gold/55 hover:bg-gold hover:text-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] rounded-lg transition-all"
+                >
+                  {user.name.split(' ')[0]}
+                </Link>
+                <button
+                  onClick={logout}
+                  aria-label="Logout"
+                  className="text-white/85 hover:text-red-400 p-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 hover:border-red-400/50 transition-all cursor-pointer"
+                >
+                  <LogOut size={13} />
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden sm:inline-flex items-center px-4 py-1.5 text-[10px] md:text-xs uppercase font-bold tracking-widest bg-white/15 backdrop-blur-md hover:bg-gold hover:text-dark text-white border border-white/30 hover:border-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] rounded-lg transition-all"
+              >
+                <span>LOGIN</span>
+              </Link>
             )}
-          >
+
+            {/* Mobile Menu Button on Shorter Bar */}
+            <button
+              className="md:hidden p-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white/90 hover:text-gold hover:border-gold/50 transition-all cursor-pointer"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle Navigation"
+            >
+              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          VARIANT 2: GRAND EDITORIAL HEADER (Active inside Hero Section)
+          Crossfades smoothly with the compact glass bar — transparent & line-free.
+         ========================================================================= */}
+      <div
+        className={cn(
+          "absolute top-0 left-0 right-0 w-full pt-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          darkColors ? "glass-nav-light" : "glass-nav-dark [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]",
+          !isScrolled
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-4 pointer-events-none"
+        )}
+      >
             {/* Top Utility Bar */}
             <div className="hidden md:block transition-all duration-300 pb-4">
               <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center">
@@ -299,7 +308,6 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
               </button>
             </div>
           </div>
-        )}
 
       {/* =========================================================================
           MOBILE MENU DRAWER OVERLAY
@@ -311,7 +319,7 @@ const Navbar = ({ isLightPage = false, transparentDarkText = false }: { isLightP
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-4 top-20 glass-pill-dark rounded-2xl md:hidden overflow-hidden z-[110]"
+            className="fixed inset-x-4 top-20 glass-pill-dark rounded-2xl md:hidden overflow-hidden z-[110] pointer-events-auto"
           >
             <div className="flex flex-col items-center py-8 space-y-6">
               {navLinks.map((link, i) => (
