@@ -22,8 +22,18 @@ export async function ensureCmsData() {
           data: { image: '/assets/type/Babykid.jpeg' }
         });
         await prisma.cmsOccasion.updateMany({
+          where: { title: { equals: 'Wedding', mode: 'insensitive' } },
+          data: { image: '/assets/occasion-wedding2.jpg' }
+        });
+        await prisma.cmsOccasion.updateMany({
           where: { title: { contains: 'Engagement', mode: 'insensitive' } },
           data: { image: '/assets/Enagament Card Image.jpg' }
+        });
+
+        await prisma.cmsContent.upsert({
+          where: { key: 'contact.email' },
+          update: { value: 'ssphotographyofficial08@gmail.com' },
+          create: { key: 'contact.email', value: 'ssphotographyofficial08@gmail.com' }
         });
 
         await prisma.cmsContent.upsert({
@@ -47,6 +57,21 @@ export async function ensureCmsData() {
               "/assets/type/hero-slide1.png"
             ])
           }
+        });
+
+        // Non-destructive additive sync: inserts any newly added albums from galleryData.ts
+        // without touching or deleting existing gallery stories in the database.
+        await prisma.cmsGalleryStory.createMany({
+          data: galleryStories.map(story => ({
+            slug: story.slug,
+            title: story.title,
+            category: story.category,
+            date: story.date,
+            names: story.names,
+            mainImage: story.mainImage,
+            images: story.images
+          })),
+          skipDuplicates: true
         });
       } catch (syncErr) {
         console.warn("[CMS] Occasion auto-sync note:", syncErr);
@@ -115,7 +140,7 @@ export async function ensureCmsData() {
       // Contact Section
       "contact.phone": "+91 7741083155",
       "contact.whatsapp": "+91 7741083155",
-      "contact.email": "ssphotographyofficial13@gmail.com",
+      "contact.email": "ssphotographyofficial08@gmail.com",
       "contact.address": "SS Studio, Chiplun, Maharashtra 415605",
       "contact.social.instagram": "https://www.instagram.com/ss_photography_official13",
       "contact.social.youtube": "https://www.youtube.com/@ss_photography_official13",
@@ -136,7 +161,7 @@ export async function ensureCmsData() {
       // 2. Seed occasions
       const defaultOccasions = [
         { title: 'Baby & Kids', description: 'One smile from them can bring happiness worth millions to us.', image: '/assets/type/Babykid.jpeg', href: '/gallery?category=kids', order: 0 },
-        { title: 'Wedding', description: 'A magical bond between two souls worth a million stories.', image: '/assets/occasion-wedding.jpg', href: '/gallery?category=wedding', order: 1 },
+        { title: 'Wedding', description: 'A magical bond between two souls worth a million stories.', image: '/assets/occasion-wedding2.jpg', href: '/gallery?category=wedding', order: 1 },
         { title: 'Maternity', description: 'A tiny heartbeat, a life in our memories and hearts.', image: '/assets/occasion-maternity.jpg', href: '/gallery?category=maternity', order: 2 },
         { title: 'Engagement', description: 'Capturing the first promise of a lifelong journey together.', image: '/assets/Enagament Card Image.jpg', href: '/gallery?category=engagement', order: 3 },
         { title: 'Pre-wedding', description: 'Documenting your unique connection before the big day.', image: '/assets/type/Prewedding Type.jpeg', href: '/gallery?category=pre-wedding', order: 4 },

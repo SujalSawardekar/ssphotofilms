@@ -58,6 +58,9 @@ face_recognition_engine/databases/*.zip
 # Caches and logs
 .next/cache/
 *.sst
+
+# Raw unoptimized source photos and zips (already organized & optimized under public/assets/*)
+public/assets/Website Pictures/
 *.log
 *.zip
 

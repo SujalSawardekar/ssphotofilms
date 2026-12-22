@@ -35,7 +35,7 @@ const DEFAULT_OCCASIONS = [
   { 
     title: 'Wedding', 
     description: 'A magical bond between two souls worth a million stories.', 
-    image: '/assets/occasion-wedding.jpg',
+    image: '/assets/occasion-wedding2.jpg',
     href: '/gallery?category=wedding'
   },
   { 
